@@ -1,4 +1,25 @@
+<p align="center">
+  <img src="custom_components/window_airing/brand/icon.png" alt="Window Airing" width="128">
+</p>
+
 # Window Airing
+
+[![GH-release](https://img.shields.io/github/v/release/Elwinmage/ha-window-airing.svg?style=flat-square&include_prereleases)](https://github.com/Elwinmage/ha-window-airing/releases)
+[![GH-last-commit](https://img.shields.io/github/last-commit/Elwinmage/ha-window-airing.svg?style=flat-square)](https://github.com/Elwinmage/ha-window-airing/commits/main)
+[![Tests](https://img.shields.io/github/actions/workflow/status/Elwinmage/ha-window-airing/tests.yml?branch=main&style=flat-square&label=tests)](https://github.com/Elwinmage/ha-window-airing/actions/workflows/tests.yml)
+[![Validate](https://img.shields.io/github/actions/workflow/status/Elwinmage/ha-window-airing/validate.yml?branch=main&style=flat-square&label=hassfest%20%2B%20HACS)](https://github.com/Elwinmage/ha-window-airing/actions/workflows/validate.yml)
+[![Marketplace Badge](https://img.shields.io/badge/Marketplace-Custom-41BDF5.svg?style=flat-square)](https://github.com/Elwinmage/ha-window-airing)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=flat-square)](https://opensource.org/licenses/MIT)
+
+**Supported languages:**
+[<img src="https://flagcdn.com/48x36/fr.png" width="24" height="18" alt="Français" />](doc/fr/README.fr.md)
+[<img src="https://flagcdn.com/48x36/gb.png" width="24" height="18" alt="English" />](README.md)
+[<img src="https://flagcdn.com/48x36/es.png" width="24" height="18" alt="Español" />](doc/es/README.es.md)
+[<img src="https://flagcdn.com/48x36/de.png" width="24" height="18" alt="Deutsch" />](doc/de/README.de.md)
+[<img src="https://flagcdn.com/48x36/pl.png" width="24" height="18" alt="Polski" />](doc/pl/README.pl.md)
+[<img src="https://flagcdn.com/48x36/pt.png" width="24" height="18" alt="Português" />](doc/pt/README.pt.md)
+[<img src="https://flagcdn.com/48x36/it.png" width="24" height="18" alt="Italiano" />](doc/it/README.it.md)
+[<img src="https://flagcdn.com/48x36/nl.png" width="24" height="18" alt="Nederlands" />](doc/nl/README.nl.md)
 
 Home Assistant integration that watches a **room** and tells you when it is no
 longer useful to keep a window open — plus optional climate cut-off, a rain
@@ -23,7 +44,7 @@ The integration does the **mechanism**, a bundled blueprint does the
   - **Signals** via `window_airing_alert` events (`type: airing | rain | season`),
     de-duplicated on the edge.
   - Exposes entities: delta sensor, indoor-average sensor, and binary sensors
-    *airing recommended*, *open in rain*, *temperature rising*. The two
+    *airing no longer useful*, *open while raining*, *temperature rising*. The two
     alert sensors say **which windows** they are about (see *Which window?*).
   - Lists the entities each room relies on (see *Monitored entities* below).
 - **Notification blueprint** (bundled, appears under "Window Airing")
@@ -35,12 +56,13 @@ This split keeps user policy (who/how/when to notify) out of the integration.
 ## Install
 
 1. HACS → custom repository → this repo, type *Integration*. Install, restart.
+   This button opens the repository directly: [![Open your Home Assistant instance and open a repository inside the Home Assistant Community Store.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=Elwinmage&repository=ha-window-airing&category=integration)
 2. Settings → Devices & services → **Add integration** → *Window Airing*.
    Pick a room + the outdoor sensor. Repeat per room.
 3. Tune each room in the integration's **Configure** (options): threshold,
    open delay, trend, climate, rain, and overrides.
-4. Optional: **Add integration** → *Window Airing* → *The house* to get the
-   winter mode (see *Winter mode* below).
+4. Optional: **Add integration** → *Window Airing* → *The house (winter mode)*
+   to get the winter mode (see *Winter mode* below).
 5. Settings → Automations → **Create from blueprint** → *Surveillance fenêtre
    — Notifications*. Set your notify service (and quiet hours).
 
@@ -93,14 +115,20 @@ are kept as **state**:
 
 | Entity | Attribute | Holds |
 |---|---|---|
-| *Airing recommended* | `windows` | contacts to close: every open window in summer, those open past the maximum time in winter |
-| *Open in rain* | `windows` | open contacts while it rains |
+| *Airing no longer useful* | `windows` | contacts to close: every open window in summer, those open past the maximum time in winter |
+| *Open while raining* | `windows` | open contacts while it rains |
 | Room sensor (delta, marked `wa_room`) | `airing_windows`, `rain_windows` | the same two lists, next to `area_id`, `airing`, `raining` and `windows_open` |
 
 The lists hold entity ids and are empty when the alert is off. A card that
 draws the house reads the room sensors alone: the
 [House View](https://github.com/Elwinmage/ha-house-view-component) card makes
 the window concerned flash red, with an open-window or a rain pictogram over it.
+
+<p align="center">
+  <img src="doc/images/anim-aeration.webp" alt="In the House View card, a window left open flashes red under a pictogram" width="440">
+</p>
+
+*House View card, demonstration data.*
 
 ## Monitored entities
 
