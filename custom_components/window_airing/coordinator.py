@@ -125,6 +125,7 @@ class WindowAiringCoordinator(DataUpdateCoordinator):
 
         self._unsub_state = None
         self._unsub_registry = None
+        self._unsub_devices = None
         self._unsub_interval = None
         self._unsub_season = None
 
@@ -211,6 +212,11 @@ class WindowAiringCoordinator(DataUpdateCoordinator):
         self._unsub_registry = self.hass.bus.async_listen(
             er.EVENT_ENTITY_REGISTRY_UPDATED, self._handle_registry_update
         )
+        # An entity usually gets its area from its device: moving the device
+        # to another room only shows in the device registry.
+        self._unsub_devices = self.hass.bus.async_listen(
+            dr.EVENT_DEVICE_REGISTRY_UPDATED, self._handle_registry_update
+        )
         self._unsub_interval = async_track_time_interval(
             self.hass, self._handle_interval, timedelta(seconds=UPDATE_INTERVAL)
         )
@@ -223,6 +229,7 @@ class WindowAiringCoordinator(DataUpdateCoordinator):
         for attr in (
             "_unsub_state",
             "_unsub_registry",
+            "_unsub_devices",
             "_unsub_interval",
             "_unsub_season",
         ):
@@ -404,7 +411,7 @@ class WindowAiringCoordinator(DataUpdateCoordinator):
         if weather:
             tracked.add(weather)
         tracked.add(self.entry.data[CONF_EXTERIOR_TEMP])
-        if tracked:
+        if tracked:  # pragma: no branch - never empty, the outdoor source is in it
             self._unsub_state = async_track_state_change_event(
                 self.hass, list(tracked), self._handle_state_event
             )

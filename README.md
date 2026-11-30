@@ -136,3 +136,15 @@ discovery result:
   contact does not restart the delays.
 - Rain uses the rain `binary_sensor` and/or the `weather` entity's current
   state. Forecast look-ahead (`weather.get_forecasts`) is a possible addition.
+
+## Tests
+
+The integration is tested in a real Home Assistant test instance
+(`pytest-homeassistant-custom-component`); 100 % line and branch coverage is
+required.
+
+```bash
+pip install -r requirements-test.txt
+pytest                # terminal report, reports/coverage.xml, reports/htmlcov/
+pre-commit install    # runs the same checks before each commit
+```

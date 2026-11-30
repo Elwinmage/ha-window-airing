@@ -1,7 +1,6 @@
 {
   "domain": "window_airing",
   "name": "Window Airing",
-  "version": "v1.0.0",
   "codeowners": [
     "@Elwinmage"
   ],
@@ -11,5 +10,6 @@
   "integration_type": "hub",
   "iot_class": "calculated",
   "issue_tracker": "https://github.com/Elwinmage/ha-window-airing/issues",
-  "requirements": []
+  "requirements": [],
+  "version": "v1.0.0"
 }

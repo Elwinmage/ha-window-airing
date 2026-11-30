@@ -46,6 +46,7 @@ from .const import (
 _LOGGER = logging.getLogger(__name__)
 
 # The heating counter changes every minute while heating: batch its writes.
+# Shortest time between two of them, in seconds.
 SAVE_DELAY = 60
 # Longest gap between two ticks still counted: a suspended host is not heating.
 MAX_TICK_GAP = 300
@@ -87,6 +88,10 @@ class WindowAiringHouse(DataUpdateCoordinator):
         # Accumulation state: not persisted, so downtime is never counted.
         self._last_tick: datetime | None = None
         self._was_heating = False
+
+        # What the store holds, and when it was last written.
+        self._saved: dict | None = None
+        self._saved_at: datetime | None = None
 
         self._unsub_state = None
 
@@ -149,6 +154,7 @@ class WindowAiringHouse(DataUpdateCoordinator):
             self._day = self._parse_day(stored.get("day")) or self._day
             self._last_heat_day = self._parse_day(stored.get("last_heat_day"))
             self._manual_block_day = self._parse_day(stored.get("manual_block_day"))
+        self._saved = self._snapshot()
 
         if self.climates:
             self._unsub_state = async_track_state_change_event(
@@ -186,7 +192,23 @@ class WindowAiringHouse(DataUpdateCoordinator):
         }
 
     async def _persist(self) -> None:
-        await self._store.async_save(self._snapshot())
+        self._saved = self._snapshot()
+        self._saved_at = dt_util.utcnow()
+        await self._store.async_save(self._saved)
+
+    async def _persist_if_due(self, now: datetime) -> None:
+        """Write what changed, SAVE_DELAY at the earliest after the last write.
+
+        Not `Store.async_delay_save`: each call pushes its deadline back, and a
+        refresh comes every UPDATE_INTERVAL, so the write would never happen.
+        """
+        if self._snapshot() == self._saved:
+            return
+        if self._saved_at is not None:
+            elapsed = (now - self._saved_at).total_seconds()
+            if 0 <= elapsed < SAVE_DELAY:
+                return
+        await self._persist()
 
     @callback
     def _handle_state_event(self, event: Event) -> None:
@@ -321,7 +343,7 @@ class WindowAiringHouse(DataUpdateCoordinator):
             )
             self.async_notify_rooms()
         else:
-            self._store.async_delay_save(self._snapshot, SAVE_DELAY)
+            await self._persist_if_due(now)
 
         return {
             "winter": self.winter,

@@ -1,0 +1,22 @@
+# Install once: `pip install pre-commit && pre-commit install` (hook dependencies are managed by pre-commit)
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      - id: check-json
+      - id: check-toml
+      - id: check-yaml
+        # the notification blueprint uses the `!input` tag
+        args: [--unsafe]
+      - id: check-merge-conflict
+
+  - repo: local
+    hooks:
+      # Installed by pre-commit itself: no manual pip install needed.
+      - id: pytest
+        name: pytest (100 % coverage)
+        entry: pytest
+        language: python
+        additional_dependencies: ["pytest-homeassistant-custom-component", "pytest-cov"]
+        files: ^(custom_components|tests|pyproject\.toml)
+        pass_filenames: false
