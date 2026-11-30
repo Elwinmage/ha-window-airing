@@ -11,7 +11,7 @@ from homeassistant.helpers.entity import EntityCategory
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 from homeassistant.helpers.update_coordinator import CoordinatorEntity
 
-from .const import DOMAIN
+from .const import ALERT_AIRING, ALERT_RAIN, DOMAIN
 from .coordinator import WindowAiringCoordinator
 
 
@@ -54,7 +54,12 @@ class AiringRecommended(_Base):
 
     @property
     def extra_state_attributes(self):
-        return {"reasons": self.coordinator.data.get("airing_reasons", [])}
+        return {
+            "reasons": self.coordinator.data.get("airing_reasons", []),
+            # Which windows to close: all the open ones in summer, the ones
+            # open for too long in winter.
+            "windows": self.coordinator.alert_windows(ALERT_AIRING),
+        }
 
 
 class OpenInRain(_Base):
@@ -71,6 +76,10 @@ class OpenInRain(_Base):
     def is_on(self) -> bool:
         d = self.coordinator.data
         return bool(d.get("open_count", 0) > 0 and d.get("raining"))
+
+    @property
+    def extra_state_attributes(self):
+        return {"windows": self.coordinator.alert_windows(ALERT_RAIN)}
 
 
 class TrendRising(_Base):

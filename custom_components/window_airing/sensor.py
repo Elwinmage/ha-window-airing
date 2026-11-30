@@ -13,7 +13,7 @@ from homeassistant.helpers.entity import EntityCategory
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 from homeassistant.helpers.update_coordinator import CoordinatorEntity
 
-from .const import DOMAIN, is_house_entry
+from .const import ALERT_AIRING, ALERT_RAIN, DOMAIN, is_house_entry
 from .coordinator import WindowAiringCoordinator
 from .house import WindowAiringHouse
 
@@ -79,6 +79,9 @@ class WindowAiringDeltaSensor(_Base):
             "airing": bool(d.get("airing_reasons")),
             "reasons": d.get("airing_reasons", []),
             "winter": d.get("winter"),
+            # Windows each alert is about, so a card can point at them.
+            "airing_windows": self.coordinator.alert_windows(ALERT_AIRING),
+            "rain_windows": self.coordinator.alert_windows(ALERT_RAIN),
         }
 
 

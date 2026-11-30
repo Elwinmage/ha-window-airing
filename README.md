@@ -23,7 +23,8 @@ The integration does the **mechanism**, a bundled blueprint does the
   - **Signals** via `window_airing_alert` events (`type: airing | rain | season`),
     de-duplicated on the edge.
   - Exposes entities: delta sensor, indoor-average sensor, and binary sensors
-    *airing recommended*, *open in rain*, *temperature rising*.
+    *airing recommended*, *open in rain*, *temperature rising*. The two
+    alert sensors say **which windows** they are about (see *Which window?*).
   - Lists the entities each room relies on (see *Monitored entities* below).
 - **Notification blueprint** (bundled, appears under "Window Airing")
   - Listens to the events and routes them to your `notify.*` service, with
@@ -83,6 +84,23 @@ heating whenever it is in `heat`, and the return to summer may never trigger.
 The diagnostic sensor *Heating time today* shows the counter, with
 `heating_now` and `days_without_heating` as attributes. The switch has `source`
 (`manual` or `auto`) and `changed_at` attributes.
+
+## Which window? (cards and templates)
+
+An alert is about a room, but what has to be closed is a window. Besides the
+`window_airing_alert` event, which is gone once fired, the windows concerned
+are kept as **state**:
+
+| Entity | Attribute | Holds |
+|---|---|---|
+| *Airing recommended* | `windows` | contacts to close: every open window in summer, those open past the maximum time in winter |
+| *Open in rain* | `windows` | open contacts while it rains |
+| Room sensor (delta, marked `wa_room`) | `airing_windows`, `rain_windows` | the same two lists, next to `area_id`, `airing`, `raining` and `windows_open` |
+
+The lists hold entity ids and are empty when the alert is off. A card that
+draws the house reads the room sensors alone: the
+[House View](https://github.com/Elwinmage/ha-house-view-component) card makes
+the window concerned flash red, with an open-window or a rain pictogram over it.
 
 ## Monitored entities
 

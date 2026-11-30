@@ -577,6 +577,23 @@ class WindowAiringCoordinator(DataUpdateCoordinator):
     def _open_names(self) -> list[str]:
         return self._names_of(self._open_windows())
 
+    def alert_windows(self, alert_type: str) -> list[str]:
+        """Entity ids of the windows an active alert is about, [] when none.
+
+        Airing: every open window in summer, only the overdue ones in winter.
+        Rain: every open window. The `window_airing_alert` event carries the
+        same ids, but an event is gone once fired: this is state, so a card
+        that draws the house still knows which window to point at after a
+        reload, or when it was not listening at the time.
+        """
+        data = self.data or {}
+        if alert_type == ALERT_RAIN:
+            in_rain = data.get("open_count", 0) > 0 and data.get("raining")
+            return list(data.get("open_ids", [])) if in_rain else []
+        if not data.get("airing_reasons"):
+            return []
+        return list(data["overdue_ids"] if data.get("winter") else data["open_ids"])
+
     def _states_ready(self) -> bool:
         """False while HA is booting and window states are not known yet.
 
