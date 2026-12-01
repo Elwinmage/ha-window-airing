@@ -66,7 +66,7 @@ fora da integração.
 
 1. HACS → repositório personalizado → este repositório, tipo *Integration*.
    Instale e reinicie. Este botão abre diretamente o repositório: [![Open your Home Assistant instance and open a repository inside the Home Assistant Community Store.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=Elwinmage&repository=ha-window-airing&category=integration)
-2. Definições → Dispositivos e serviços → **Adicionar integração** →
+2. Configuração → Dispositivos & serviços → **Adicionar integração** →
    *Window Airing*. Escolha uma divisão e o sensor exterior. Repita para cada
    divisão.
 3. Ajuste cada divisão em **Configurar** (opções): limiar, atraso de
@@ -74,7 +74,7 @@ fora da integração.
 4. Opcional: **Adicionar integração** → *Window Airing* →
    *The house (winter mode)* para ter o modo de inverno (ver *Modo de inverno*
    mais abaixo).
-5. Definições → Automatizações → **Criar a partir de um blueprint** →
+5. Configuração → Automatizações → **Criar a partir de um blueprint** →
    *Surveillance fenêtre — Notifications*. Indique o seu serviço de
    notificação (e as horas de silêncio).
 

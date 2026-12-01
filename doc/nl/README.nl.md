@@ -77,7 +77,7 @@ buiten de integratie.
 4. Optioneel: **Integratie toevoegen** → *Window Airing* →
    *The house (winter mode)* voor de wintermodus (zie *Wintermodus*
    hieronder).
-5. Instellingen → Automatiseringen → **Maken vanuit een blueprint** →
+5. Instellingen → Automatiseringen → **Aanmaken vanuit blueprint** →
    *Surveillance fenêtre — Notifications*. Geef je meldingsdienst op (en de
    stille uren).
 

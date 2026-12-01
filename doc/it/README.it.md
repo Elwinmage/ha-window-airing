@@ -76,7 +76,7 @@ fuori dall'integrazione.
 4. Facoltativo: **Aggiungi integrazione** → *Window Airing* →
    *The house (winter mode)* per avere la modalità inverno (vedere
    *Modalità inverno* più sotto).
-5. Impostazioni → Automazioni → **Crea da un blueprint** →
+5. Impostazioni → Automazioni → **Crea dal progetto** →
    *Surveillance fenêtre — Notifications*. Indicare il proprio servizio di
    notifica (e le ore di silenzio).
 

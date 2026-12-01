@@ -78,7 +78,7 @@ aus der Integration heraus.
 4. Optional: **Integration hinzufügen** → *Window Airing* →
    *The house (winter mode)* für den Wintermodus (siehe *Wintermodus* weiter
    unten).
-5. Einstellungen → Automatisierungen → **Aus Blueprint erstellen** →
+5. Einstellungen → Automationen → **Aus Blueprint erstellen** →
    *Surveillance fenêtre — Notifications*. Ihren Benachrichtigungsdienst
    angeben (und die Ruhezeiten).
 

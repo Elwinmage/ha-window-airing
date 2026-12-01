@@ -70,7 +70,7 @@ quand) hors de l'intégration.
    d'ouverture, tendance, climatisation, pluie, et remplacements (*Override*).
 4. En option : **Ajouter une intégration** → *Window Airing* →
    *La maison (mode hiver)* pour obtenir le mode hiver (voir *Mode hiver* plus bas).
-5. Paramètres → Automatisations → **Créer à partir d'un blueprint** →
+5. Paramètres → Automatisations → **Créer à partir d'un Blueprint** →
    *Surveillance fenêtre — Notifications*. Indiquer votre service de
    notification (et les heures de silence).
 

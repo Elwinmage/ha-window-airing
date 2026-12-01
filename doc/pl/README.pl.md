@@ -75,7 +75,7 @@ integracją.
 4. Opcjonalnie: **Dodaj integrację** → *Window Airing* →
    *The house (winter mode)*, aby mieć tryb zimowy (zobacz *Tryb zimowy*
    poniżej).
-5. Ustawienia → Automatyzacje → **Utwórz z blueprintu** →
+5. Ustawienia → Automatyzacje → **Utwórz ze schematu** →
    *Surveillance fenêtre — Notifications*. Podaj swoją usługę powiadomień
    (i godziny ciszy).
 
